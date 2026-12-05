@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@custom-variant un (:where(&));
+@custom-variant dark (&:where(.-dark-mode, .-dark-mode *));
+
+@theme static {
+	--color-bg-primary: #fff;
+	--color-bg-secondary: rgb(252, 253, 224);
+
+	--color-text-primary: #0a0a0a;
+	--color-text-secondary: #0b0b0b;
+
+	--color-icon: #8b8b8f;
+	--color-icon-hover: color-mix(in oklab, var(--color-icon) 10%, black);
+	--color-icon-bg-hover: color-mix(in oklab, currentColor 10%, transparent);
+	--color-icon-bg-selected: color-mix(in oklab, currentColor 7%, white 1%);
+	--color-icon-disabled: color-mix(in oklab, var(--color-icon) 60%, transparent);
+}
+
+@layer base {
+	:root {
+		@variant dark {
+			--color-bg-primary: #0a0a0a;
+			--color-bg-secondary: #0b0b0b;
+
+			--color-text-primary: #fff;
+			--color-text-secondary: rgb(252, 253, 224);
+
+			--color-icon: #8b8b8f;
+			--color-icon-hover: color-mix(in oklab, var(--color-icon) 80%, white);
+			--color-icon-bg-hover: color-mix(in oklab, currentColor 10%, transparent);
+			--color-icon-bg-selected: color-mix(in oklab, currentColor 7%, black 1%);
+			--color-icon-disabled: color-mix(in oklab, var(--color-icon) 50%, transparent);
+		}
+	}
+}
+
+body,
+html {
+	@apply flex h-full flex-1 flex-col bg-bg-secondary text-text-primary;
+}
+
+main {
+	@apply ml-2.5 bg-bg-secondary;
+}
+
+.no-select {
+	@apply select-none;
+}
