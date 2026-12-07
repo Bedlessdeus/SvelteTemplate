@@ -49,12 +49,58 @@ navitems?: {
 	children?: Snippet
 	id: string
 }[];
-folded: boolean
+folded: boolean = false
 foldMode: 'only-icon' | 'only-text'
 fullMode: 'only-icon' | 'only-text' | 'icon-left' | 'icon-right'
-selected: string
+selected: string = $bindable<string>("")
 selClass?: ClassType
 class?: ClassType
+```
+
+---
+
+**Clarification**
+
+`selClass`: CSS classes applied to the selected navigation item.
+
+`class`: CSS classes applied to the Navbar’s root container.
+
+---
+
+**Example Usage**
+```svelte
+<script lang="ts">
+  const fits = $derived(new MediaQuery(`min-width: ${Number(page.data.minSize ?? 0) + 10}rem`));
+  let folded = $derived(!fits.current);
+  let selected = $state("home");
+</script>
+
+<Navbar
+  {folded}
+  bind:selected
+  foldMode="only-icon"
+  fullMode="icon-left"
+  selClass="text-red-400"
+  navitems={[
+    {
+      icon: House,
+      label: "Home",
+      id: "home",
+      selectedClass: "text-blue-500",
+    },
+    {
+      icon: MonitorActivity,
+      label: "Activity",
+      id: "activity",
+    },
+    {
+      icon: Gauge,
+      label: "Performance",
+      id: "performance",
+      selectedClass: "text-green-500",
+    },
+  ]}
+/>
 ```
 -->
 <nav
