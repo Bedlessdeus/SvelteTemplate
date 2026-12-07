@@ -33,7 +33,7 @@
     //hover,
     disabled = false,
     selectedClass,
-    hoverVisible = $bindable(false),
+    hoverVisible = $bindable<boolean>(false),
     class: clasz,
     children,
     onclick,
@@ -49,16 +49,41 @@
 ```ts
 icon?: IconType
 label?: string
-selected: boolean
+selected: boolean = false
 foldMode: "only-icon" | "only-text"
 fullMode: "only-icon" | "only-text" | "icon-left" | "icon-right"
-folded?: boolean
-disabled?: boolean
+folded?: boolean = false
+disabled?: boolean = false
 selectedClass?: ClassType
-hoverVisible?: boolean
+hoverVisible?: boolean = $bindable<boolean>(false)
 class?: ClassType
 children?: Snippet
 onclick?: () => void
+```
+
+---
+
+**Notes**
+
+`selectedClass`: CSS classes applied when `selected` is true
+
+`class`: CSS classes applied to the Navbar’s root container.
+
+---
+
+**Example Usage**
+
+```svelte
+<NavItem
+  icon=House
+  label="Home"
+  selected={false}
+  folded={true}
+  foldMode={"only-icon"}
+  fullMode={"icon-left"}
+  onclick={() => console.log('I got clicked')}
+  selectedClass="bg-red-500"
+/>
 ```
 -->
 <button
