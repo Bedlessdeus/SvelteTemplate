@@ -5,6 +5,12 @@
 	"trailingComma": "none",
 	"printWidth": 100,
 	"sortPackageJson": false,
+	"jsdoc": {
+		"addDefaultToDescription": true,
+		"bracketSpacing": false,
+		"capitalizeDescriptions": true,
+		"commentLineStrategy": "multiline"
+	},
 	"sortImports": {
 		"groups": [
 			"builtin",
