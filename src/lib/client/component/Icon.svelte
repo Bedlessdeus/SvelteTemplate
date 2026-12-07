@@ -1,17 +1,17 @@
 <script lang="ts">
-  import type { LucideIcon } from "@lucide/svelte";
+	import type { LucideIcon } from '@lucide/svelte';
 
-  import type { ClassType } from "../types";
+	import type { ClassType } from '../types';
 
-  let {
-    icon: Icon,
-    size,
-    class: clasz,
-  }: {
-    icon: LucideIcon;
-    size?: number;
-    class?: ClassType;
-  } = $props();
+	let {
+		icon: Icon,
+		size,
+		class: clasz
+	}: {
+		icon: LucideIcon;
+		size?: number;
+		class?: ClassType;
+	} = $props();
 </script>
 
 <!--

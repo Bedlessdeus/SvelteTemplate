@@ -47,3 +47,32 @@ main {
 .no-select {
 	@apply select-none;
 }
+
+.app-navbar .nav-item {
+	width: 100%;
+}
+
+.app-navbar .nav-item[data-fold-mode='only-text'] {
+	width: auto;
+	min-width: 2.5rem;
+}
+
+.app-navbar .nav-item__full {
+	display: flex;
+}
+
+.app-navbar .nav-item__folded {
+	display: none;
+}
+
+.app-navbar[data-folded='true'] .nav-item {
+	width: auto;
+}
+
+.app-navbar[data-folded='true'] .nav-item__full {
+	display: none;
+}
+
+.app-navbar[data-folded='true'] .nav-item__folded {
+	display: flex;
+}

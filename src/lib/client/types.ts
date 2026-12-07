@@ -1,10 +1,9 @@
 import type { ClassValue } from 'svelte/elements';
 
 /**
- * Implementation
- * class: clasz
+ * Implementation class: clasz
  *
- * class?: ClassType
+ * Class?: ClassType
  */
 type ClassType = ClassValue | undefined | null;
 
